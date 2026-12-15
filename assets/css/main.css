@@ -582,9 +582,22 @@ section,
 /*--------------------------------------------------------------
 # About Section
 --------------------------------------------------------------*/
+.about .content {
+  background: color-mix(in srgb, var(--surface-color), transparent 95%);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
+  border-radius: 14px;
+  padding: 32px 36px;
+}
+
 .about .content h2 {
   font-weight: 700;
-  font-size: 24px;
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.about .content .fst-italic {
+  color: color-mix(in srgb, var(--default-color), transparent 15%);
+  line-height: 1.7;
 }
 
 .about .content ul {
@@ -593,13 +606,18 @@ section,
 }
 
 .about .content ul li {
-  margin-bottom: 20px;
+  margin-bottom: 16px;
   display: flex;
   align-items: center;
 }
 
 .about .content ul strong {
   margin-right: 10px;
+  color: var(--heading-color);
+}
+
+.about .content ul span {
+  color: color-mix(in srgb, var(--default-color), transparent 10%);
 }
 
 .about .content ul i {
@@ -685,6 +703,114 @@ section,
   background-color: var(--accent-color);
 }
 
+.skills-category {
+  background: color-mix(in srgb, var(--surface-color), transparent 94%);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+  border-radius: 12px;
+  padding: 24px 20px;
+  height: 100%;
+  transition: 0.3s;
+}
+
+.skills-category:hover {
+  border-color: var(--accent-color);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.skills-category h3 {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--heading-color);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--accent-color);
+  display: inline-block;
+}
+
+.skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skills-tags .badge {
+  font-weight: 500;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent-color), transparent 82%) !important;
+  color: var(--contrast-color) !important;
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 45%);
+}
+
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.logo-item {
+  background: color-mix(in srgb, var(--surface-color), transparent 94%);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  border-radius: 12px;
+  padding: 18px 10px 14px;
+  text-align: center;
+  transition: 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 120px;
+}
+
+.logo-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color), transparent 92%);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+.logo-item img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.logo-item span {
+  font-size: 12px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--default-color), transparent 15%);
+  line-height: 1.2;
+}
+
+@media (max-width: 992px) {
+  .logo-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .logo-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .logo-item {
+    min-height: 100px;
+    padding: 14px 8px 10px;
+  }
+
+  .logo-item img {
+    width: 42px;
+    height: 42px;
+  }
+}
+
 /*--------------------------------------------------------------
 # Resume Section
 --------------------------------------------------------------*/
@@ -701,6 +827,15 @@ section,
   margin-top: -2px;
   border-left: 2px solid var(--accent-color);
   position: relative;
+  background: color-mix(in srgb, var(--surface-color), transparent 96%);
+  border-radius: 0 10px 10px 0;
+  padding-right: 16px;
+  padding-top: 4px;
+  transition: 0.3s;
+}
+
+.resume .resume-item:hover {
+  background: color-mix(in srgb, var(--accent-color), transparent 94%);
 }
 
 .resume .resume-item h4 {
@@ -749,29 +884,36 @@ section,
 --------------------------------------------------------------*/
 .portfolio .portfolio-filters {
   padding: 0;
-  margin: 0 auto 20px auto;
+  margin: 0 auto 28px auto;
   list-style: none;
   text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 }
 
 .portfolio .portfolio-filters li {
   cursor: pointer;
   display: inline-block;
-  padding: 8px 20px 10px 20px;
+  padding: 8px 22px 10px 22px;
   margin: 0;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 600;
   line-height: 1;
-  margin-bottom: 5px;
   border-radius: 50px;
   transition: all 0.3s ease-in-out;
   font-family: var(--heading-font);
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+  background: color-mix(in srgb, var(--surface-color), transparent 94%);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
 }
 
 .portfolio .portfolio-filters li:hover,
 .portfolio .portfolio-filters li.filter-active {
   color: var(--contrast-color);
   background-color: var(--accent-color);
+  border-color: var(--accent-color);
 }
 
 .portfolio .portfolio-filters li:first-child {
@@ -792,24 +934,51 @@ section,
 .portfolio .portfolio-item {
   position: relative;
   overflow: hidden;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface-color), transparent 95%);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
+  transition: 0.3s;
+}
+
+.portfolio .portfolio-item:hover {
+  border-color: color-mix(in srgb, var(--accent-color), transparent 50%);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+}
+
+.portfolio .portfolio-item img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.portfolio .portfolio-item:hover img {
+  transform: scale(1.04);
 }
 
 .portfolio .portfolio-item .portfolio-info {
   opacity: 0;
   position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: -100%;
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 3;
-  transition: all ease-in-out 0.5s;
-  background: color-mix(in srgb, var(--background-color), transparent 10%);
-  padding: 15px;
+  transition: all ease-in-out 0.4s;
+  background: linear-gradient(to top, rgba(4, 19, 64, 0.96) 0%, rgba(4, 19, 64, 0.82) 70%, transparent 100%);
+  padding: 40px 16px 16px;
+  border-radius: 0 0 10px 10px;
 }
 
 .portfolio .portfolio-item .portfolio-info h4 {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   padding-right: 50px;
+  color: var(--heading-color);
+  margin-bottom: 0;
+  line-height: 1.35;
 }
 
 .portfolio .portfolio-item .portfolio-info p {
@@ -822,22 +991,31 @@ section,
 .portfolio .portfolio-item .portfolio-info .preview-link,
 .portfolio .portfolio-item .portfolio-info .details-link {
   position: absolute;
-  right: 50px;
-  font-size: 24px;
-  top: calc(50% - 14px);
-  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  right: 54px;
+  font-size: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--contrast-color);
   transition: 0.3s;
   line-height: 0;
+  background: color-mix(in srgb, var(--accent-color), transparent 65%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .portfolio .portfolio-item .portfolio-info .preview-link:hover,
 .portfolio .portfolio-item .portfolio-info .details-link:hover {
-  color: var(--accent-color);
+  color: var(--contrast-color);
+  background: var(--accent-color);
 }
 
 .portfolio .portfolio-item .portfolio-info .details-link {
-  right: 14px;
-  font-size: 28px;
+  right: 10px;
+  font-size: 22px;
 }
 
 .portfolio .portfolio-item:hover .portfolio-info {
